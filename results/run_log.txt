@@ -1,0 +1,147 @@
+[     3.9 s] loaded base 1000000 x 128, queries 10000
+[     3.9 s] labels assigned; avg query selectivity = 0.0833
+[    73.8 s] ground truth computed
+[    73.8 s] BUILD Flat (raw vectors)       0.0 s     0.512 GB
+[   137.2 s] BUILD HNSW                    63.4 s     0.784 GB
+[   901.7 s] BUILD ACORN-gamma            764.5 s     1.022 GB
+[   945.3 s] BUILD ACORN-1                 43.6 s     0.976 GB
+[   978.3 s] BUILD Oracle partition        28.7 s     0.784 GB
+[  1043.7 s] SEARCH Pre-filter        T=16 efs=0    recall=1.0000  QPS=     466.1  ndis/q=  83334.5
+[  1044.6 s] SEARCH ACORN-gamma       T=16 efs=10   recall=0.6695  QPS=   34438.3  ndis/q=    432.8
+[  1046.6 s] SEARCH ACORN-1           T=16 efs=10   recall=0.7308  QPS=   15816.5  ndis/q=    735.6
+[  1047.3 s] SEARCH HNSW post-filter  T=16 efs=10   recall=0.5248  QPS=   42685.1  ndis/q=    592.1
+[  1047.9 s] SEARCH Oracle partition  T=16 efs=10   recall=0.8294  QPS=   67770.6  ndis/q=    400.5
+[  1049.4 s] SEARCH ACORN-gamma       T=16 efs=20   recall=0.8518  QPS=   19377.7  ndis/q=    696.6
+[  1052.9 s] SEARCH ACORN-1           T=16 efs=20   recall=0.8649  QPS=    8687.7  ndis/q=   1153.2
+[  1054.0 s] SEARCH HNSW post-filter  T=16 efs=20   recall=0.6674  QPS=   26312.4  ndis/q=    866.3
+[  1054.9 s] SEARCH Oracle partition  T=16 efs=20   recall=0.9405  QPS=   36926.2  ndis/q=    650.8
+[  1057.2 s] SEARCH ACORN-gamma       T=16 efs=30   recall=0.9135  QPS=   12618.9  ndis/q=    929.1
+[  1062.2 s] SEARCH ACORN-1           T=16 efs=30   recall=0.9144  QPS=    6109.3  ndis/q=   1514.1
+[  1063.6 s] SEARCH HNSW post-filter  T=16 efs=30   recall=0.7408  QPS=   21417.0  ndis/q=   1121.3
+[  1064.6 s] SEARCH Oracle partition  T=16 efs=30   recall=0.9712  QPS=   30184.6  ndis/q=    869.5
+[  1067.6 s] SEARCH ACORN-gamma       T=16 efs=40   recall=0.9421  QPS=   10448.4  ndis/q=   1142.4
+[  1074.1 s] SEARCH ACORN-1           T=16 efs=40   recall=0.9388  QPS=    4585.6  ndis/q=   1838.1
+[  1075.8 s] SEARCH HNSW post-filter  T=16 efs=40   recall=0.7842  QPS=   18284.8  ndis/q=   1368.1
+[  1077.0 s] SEARCH Oracle partition  T=16 efs=40   recall=0.9836  QPS=   24735.7  ndis/q=   1068.5
+[  1080.8 s] SEARCH ACORN-gamma       T=16 efs=50   recall=0.9585  QPS=    7788.8  ndis/q=   1341.2
+[  1088.7 s] SEARCH ACORN-1           T=16 efs=50   recall=0.9536  QPS=    3806.9  ndis/q=   2136.4
+[  1090.7 s] SEARCH HNSW post-filter  T=16 efs=50   recall=0.8104  QPS=   15120.5  ndis/q=   1607.6
+[  1092.1 s] SEARCH Oracle partition  T=16 efs=50   recall=0.9896  QPS=   21223.6  ndis/q=   1253.3
+[  1096.0 s] SEARCH ACORN-gamma       T=16 efs=60   recall=0.9684  QPS=    7787.3  ndis/q=   1528.8
+[  1105.1 s] SEARCH ACORN-1           T=16 efs=60   recall=0.9632  QPS=    3290.9  ndis/q=   2414.4
+[  1107.3 s] SEARCH HNSW post-filter  T=16 efs=60   recall=0.8276  QPS=   13454.5  ndis/q=   1839.2
+[  1108.9 s] SEARCH Oracle partition  T=16 efs=60   recall=0.9932  QPS=   18777.1  ndis/q=   1426.8
+[  1113.9 s] SEARCH ACORN-gamma       T=16 efs=80   recall=0.9799  QPS=    6029.7  ndis/q=   1878.9
+[  1125.7 s] SEARCH ACORN-1           T=16 efs=80   recall=0.9752  QPS=    2571.6  ndis/q=   2923.7
+[  1128.5 s] SEARCH HNSW post-filter  T=16 efs=80   recall=0.8489  QPS=   10474.2  ndis/q=   2286.7
+[  1130.5 s] SEARCH Oracle partition  T=16 efs=80   recall=0.9963  QPS=   15361.4  ndis/q=   1749.4
+[  1136.8 s] SEARCH ACORN-gamma       T=16 efs=100  recall=0.9864  QPS=    4942.4  ndis/q=   2203.1
+[  1151.4 s] SEARCH ACORN-1           T=16 efs=100  recall=0.9823  QPS=    2052.0  ndis/q=   3385.1
+[  1154.8 s] SEARCH HNSW post-filter  T=16 efs=100  recall=0.8605  QPS=    8637.3  ndis/q=   2712.1
+[  1157.1 s] SEARCH Oracle partition  T=16 efs=100  recall=0.9979  QPS=   12921.3  ndis/q=   2046.1
+[  1165.9 s] SEARCH ACORN-gamma       T=16 efs=150  recall=0.9931  QPS=    3395.3  ndis/q=   2929.4
+[  1187.9 s] SEARCH ACORN-1           T=16 efs=150  recall=0.9902  QPS=    1338.9  ndis/q=   4393.8
+[  1192.4 s] SEARCH HNSW post-filter  T=16 efs=150  recall=0.8730  QPS=    6607.9  ndis/q=   3690.3
+[  1195.5 s] SEARCH Oracle partition  T=16 efs=150  recall=0.9990  QPS=    9722.7  ndis/q=   2708.4
+[  1206.7 s] SEARCH ACORN-gamma       T=16 efs=200  recall=0.9958  QPS=    2662.6  ndis/q=   3574.5
+[  1235.3 s] SEARCH ACORN-1           T=16 efs=200  recall=0.9934  QPS=    1046.6  ndis/q=   5259.4
+[  1241.2 s] SEARCH HNSW post-filter  T=16 efs=200  recall=0.8781  QPS=    5093.9  ndis/q=   4619.2
+[  1244.9 s] SEARCH Oracle partition  T=16 efs=200  recall=0.9995  QPS=    7953.8  ndis/q=   3292.8
+[  1258.7 s] SEARCH ACORN-gamma       T=16 efs=250  recall=0.9971  QPS=    2173.1  ndis/q=   4160.3
+[  1294.9 s] SEARCH ACORN-1           T=16 efs=250  recall=0.9954  QPS=     812.9  ndis/q=   6025.4
+[  1302.4 s] SEARCH HNSW post-filter  T=16 efs=250  recall=0.8800  QPS=    3992.5  ndis/q=   5491.9
+[  1307.1 s] SEARCH Oracle partition  T=16 efs=250  recall=0.9996  QPS=    6555.1  ndis/q=   3822.4
+[  1323.7 s] SEARCH ACORN-gamma       T=16 efs=300  recall=0.9980  QPS=    1840.3  ndis/q=   4702.8
+[  1366.6 s] SEARCH ACORN-1           T=16 efs=300  recall=0.9965  QPS=     713.7  ndis/q=   6719.5
+[  1375.0 s] SEARCH HNSW post-filter  T=16 efs=300  recall=0.8813  QPS=    3550.4  ndis/q=   6323.3
+[  1380.2 s] SEARCH Oracle partition  T=16 efs=300  recall=0.9997  QPS=    5678.2  ndis/q=   4310.5
+[  1401.1 s] SEARCH ACORN-gamma       T=16 efs=400  recall=0.9989  QPS=    1450.0  ndis/q=   5687.1
+[  1457.0 s] SEARCH ACORN-1           T=16 efs=400  recall=0.9976  QPS=     537.0  ndis/q=   7948.4
+[  1467.7 s] SEARCH HNSW post-filter  T=16 efs=400  recall=0.8828  QPS=    2774.3  ndis/q=   7883.5
+[  1474.1 s] SEARCH Oracle partition  T=16 efs=400  recall=0.9998  QPS=    4620.5  ndis/q=   5196.0
+[  1499.7 s] SEARCH ACORN-gamma       T=16 efs=500  recall=0.9992  QPS=    1184.8  ndis/q=   6570.1
+[  1569.3 s] SEARCH ACORN-1           T=16 efs=500  recall=0.9981  QPS=     435.5  ndis/q=   9019.6
+[  1582.5 s] SEARCH HNSW post-filter  T=16 efs=500  recall=0.8833  QPS=    2286.1  ndis/q=   9340.7
+[  1590.3 s] SEARCH Oracle partition  T=16 efs=500  recall=0.9998  QPS=    3889.9  ndis/q=   5988.7
+[  1620.5 s] SEARCH ACORN-gamma       T=16 efs=600  recall=0.9995  QPS=     990.1  ndis/q=   7377.6
+[  1704.8 s] SEARCH ACORN-1           T=16 efs=600  recall=0.9986  QPS=     351.0  ndis/q=   9977.2
+[  1720.2 s] SEARCH HNSW post-filter  T=16 efs=600  recall=0.8837  QPS=    1981.6  ndis/q=  10716.7
+[  1728.8 s] SEARCH Oracle partition  T=16 efs=600  recall=0.9998  QPS=    3478.0  ndis/q=   6714.0
+[  1764.1 s] SEARCH ACORN-gamma       T=16 efs=700  recall=0.9996  QPS=     849.1  ndis/q=   8122.2
+[  1860.1 s] SEARCH ACORN-1           T=16 efs=700  recall=0.9989  QPS=     313.1  ndis/q=  10842.7
+[  1877.3 s] SEARCH HNSW post-filter  T=16 efs=700  recall=0.8836  QPS=    1752.8  ndis/q=  12028.7
+[  1887.1 s] SEARCH Oracle partition  T=16 efs=700  recall=0.9998  QPS=    3039.1  ndis/q=   7382.8
+[  1927.0 s] SEARCH ACORN-gamma       T=16 efs=800  recall=0.9997  QPS=     753.5  ndis/q=   8819.0
+[  2037.2 s] SEARCH ACORN-1           T=16 efs=800  recall=0.9990  QPS=     271.2  ndis/q=  11639.1
+[  2056.9 s] SEARCH HNSW post-filter  T=16 efs=800  recall=0.8837  QPS=    1521.1  ndis/q=  13286.4
+[  2068.0 s] SEARCH Oracle partition  T=16 efs=800  recall=0.9998  QPS=    2725.9  ndis/q=   8008.8
+[  2373.5 s] SEARCH Pre-filter        T=1  efs=0    recall=1.0000  QPS=      98.1  ndis/q=  83334.5
+[  2380.7 s] SEARCH ACORN-gamma       T=1  efs=10   recall=0.6695  QPS=    4148.3  ndis/q=    432.8
+[  2396.8 s] SEARCH ACORN-1           T=1  efs=10   recall=0.7308  QPS=    1870.2  ndis/q=    735.6
+[  2402.4 s] SEARCH HNSW post-filter  T=1  efs=10   recall=0.5248  QPS=    5360.1  ndis/q=    592.1
+[  2405.5 s] SEARCH Oracle partition  T=1  efs=10   recall=0.8294  QPS=    9745.2  ndis/q=    400.5
+[  2418.5 s] SEARCH ACORN-gamma       T=1  efs=20   recall=0.8518  QPS=    2326.2  ndis/q=    696.6
+[  2447.3 s] SEARCH ACORN-1           T=1  efs=20   recall=0.8649  QPS=    1040.5  ndis/q=   1153.2
+[  2455.5 s] SEARCH HNSW post-filter  T=1  efs=20   recall=0.6674  QPS=    3602.7  ndis/q=    866.3
+[  2460.6 s] SEARCH Oracle partition  T=1  efs=20   recall=0.9405  QPS=    5879.0  ndis/q=    650.8
+[  2478.5 s] SEARCH ACORN-gamma       T=1  efs=30   recall=0.9135  QPS=    1681.3  ndis/q=    929.1
+[  2518.7 s] SEARCH ACORN-1           T=1  efs=30   recall=0.9144  QPS=     744.9  ndis/q=   1514.1
+[  2528.9 s] SEARCH HNSW post-filter  T=1  efs=30   recall=0.7408  QPS=    2936.4  ndis/q=   1121.3
+[  2535.6 s] SEARCH Oracle partition  T=1  efs=30   recall=0.9712  QPS=    4461.0  ndis/q=    869.5
+[  2558.2 s] SEARCH ACORN-gamma       T=1  efs=40   recall=0.9421  QPS=    1326.2  ndis/q=   1142.4
+[  2609.8 s] SEARCH ACORN-1           T=1  efs=40   recall=0.9388  QPS=     581.3  ndis/q=   1838.1
+[  2622.4 s] SEARCH HNSW post-filter  T=1  efs=40   recall=0.7842  QPS=    2353.2  ndis/q=   1368.1
+[  2630.7 s] SEARCH Oracle partition  T=1  efs=40   recall=0.9836  QPS=    3560.3  ndis/q=   1068.5
+[  2658.4 s] SEARCH ACORN-gamma       T=1  efs=50   recall=0.9585  QPS=    1088.9  ndis/q=   1341.2
+[  2721.5 s] SEARCH ACORN-1           T=1  efs=50   recall=0.9536  QPS=     477.7  ndis/q=   2136.4
+[  2736.5 s] SEARCH HNSW post-filter  T=1  efs=50   recall=0.8104  QPS=    1994.5  ndis/q=   1607.6
+[  2746.3 s] SEARCH Oracle partition  T=1  efs=50   recall=0.9896  QPS=    3035.2  ndis/q=   1253.3
+[  2778.4 s] SEARCH ACORN-gamma       T=1  efs=60   recall=0.9684  QPS=     934.7  ndis/q=   1528.8
+[  2852.0 s] SEARCH ACORN-1           T=1  efs=60   recall=0.9632  QPS=     408.5  ndis/q=   2414.4
+[  2869.2 s] SEARCH HNSW post-filter  T=1  efs=60   recall=0.8276  QPS=    1720.0  ndis/q=   1839.2
+[  2880.4 s] SEARCH Oracle partition  T=1  efs=60   recall=0.9932  QPS=    2733.9  ndis/q=   1426.8
+[  2920.9 s] SEARCH ACORN-gamma       T=1  efs=80   recall=0.9799  QPS=     743.7  ndis/q=   1878.9
+[  3017.2 s] SEARCH ACORN-1           T=1  efs=80   recall=0.9752  QPS=     311.4  ndis/q=   2923.7
+[  3038.1 s] SEARCH HNSW post-filter  T=1  efs=80   recall=0.8489  QPS=    1438.2  ndis/q=   2286.7
+[  3051.4 s] SEARCH Oracle partition  T=1  efs=80   recall=0.9963  QPS=    2251.2  ndis/q=   1749.4
+[  3100.3 s] SEARCH ACORN-gamma       T=1  efs=100  recall=0.9864  QPS=     613.9  ndis/q=   2203.1
+[  3219.0 s] SEARCH ACORN-1           T=1  efs=100  recall=0.9823  QPS=     253.8  ndis/q=   3385.1
+[  3243.8 s] SEARCH HNSW post-filter  T=1  efs=100  recall=0.8605  QPS=    1214.5  ndis/q=   2712.1
+[  3259.3 s] SEARCH Oracle partition  T=1  efs=100  recall=0.9979  QPS=    1936.3  ndis/q=   2046.1
+[  3329.2 s] SEARCH ACORN-gamma       T=1  efs=150  recall=0.9931  QPS=     430.4  ndis/q=   2929.4
+[  3503.8 s] SEARCH ACORN-1           T=1  efs=150  recall=0.9902  QPS=     169.8  ndis/q=   4393.8
+[  3539.3 s] SEARCH HNSW post-filter  T=1  efs=150  recall=0.8730  QPS=     846.5  ndis/q=   3690.3
+[  3560.7 s] SEARCH Oracle partition  T=1  efs=150  recall=0.9990  QPS=    1397.1  ndis/q=   2708.4
+[  3650.1 s] SEARCH ACORN-gamma       T=1  efs=200  recall=0.9958  QPS=     336.5  ndis/q=   3574.5
+[  3875.8 s] SEARCH ACORN-1           T=1  efs=200  recall=0.9934  QPS=     132.8  ndis/q=   5259.4
+[  3918.7 s] SEARCH HNSW post-filter  T=1  efs=200  recall=0.8781  QPS=     697.9  ndis/q=   4619.2
+[  3943.4 s] SEARCH Oracle partition  T=1  efs=200  recall=0.9995  QPS=    1216.1  ndis/q=   3292.8
+[  4052.3 s] SEARCH ACORN-gamma       T=1  efs=250  recall=0.9971  QPS=     272.9  ndis/q=   4160.3
+[  4331.8 s] SEARCH ACORN-1           T=1  efs=250  recall=0.9954  QPS=     107.2  ndis/q=   6025.4
+[  4383.9 s] SEARCH HNSW post-filter  T=1  efs=250  recall=0.8800  QPS=     575.3  ndis/q=   5491.9
+[  4413.5 s] SEARCH Oracle partition  T=1  efs=250  recall=0.9996  QPS=    1012.4  ndis/q=   3822.4
+[  4539.7 s] SEARCH ACORN-gamma       T=1  efs=300  recall=0.9980  QPS=     237.8  ndis/q=   4702.8
+[  4877.3 s] SEARCH ACORN-1           T=1  efs=300  recall=0.9965  QPS=      88.6  ndis/q=   6719.5
+[  4939.1 s] SEARCH HNSW post-filter  T=1  efs=300  recall=0.8813  QPS=     490.5  ndis/q=   6323.3
+[  4973.5 s] SEARCH Oracle partition  T=1  efs=300  recall=0.9997  QPS=     859.3  ndis/q=   4310.5
+[  5138.1 s] SEARCH ACORN-gamma       T=1  efs=400  recall=0.9989  QPS=     182.0  ndis/q=   5687.1
+[  5590.7 s] SEARCH ACORN-1           T=1  efs=400  recall=0.9976  QPS=      65.9  ndis/q=   7948.4
+[  5670.6 s] SEARCH HNSW post-filter  T=1  efs=400  recall=0.8828  QPS=     374.3  ndis/q=   7883.5
+[  5712.4 s] SEARCH Oracle partition  T=1  efs=400  recall=0.9998  QPS=     723.2  ndis/q=   5196.0
+[  5913.8 s] SEARCH ACORN-gamma       T=1  efs=500  recall=0.9992  QPS=     148.6  ndis/q=   6570.1
+[  6469.1 s] SEARCH ACORN-1           T=1  efs=500  recall=0.9981  QPS=      54.1  ndis/q=   9019.6
+[  6564.4 s] SEARCH HNSW post-filter  T=1  efs=500  recall=0.8833  QPS=     313.1  ndis/q=   9340.7
+[  6613.6 s] SEARCH Oracle partition  T=1  efs=500  recall=0.9998  QPS=     607.0  ndis/q=   5988.7
+[  6851.0 s] SEARCH ACORN-gamma       T=1  efs=600  recall=0.9995  QPS=     126.1  ndis/q=   7377.6
+[  7514.8 s] SEARCH ACORN-1           T=1  efs=600  recall=0.9986  QPS=      45.2  ndis/q=   9977.2
+[  7627.4 s] SEARCH HNSW post-filter  T=1  efs=600  recall=0.8837  QPS=     266.4  ndis/q=  10716.7
+[  7684.9 s] SEARCH Oracle partition  T=1  efs=600  recall=0.9998  QPS=     522.8  ndis/q=   6714.0
+[  7960.8 s] SEARCH ACORN-gamma       T=1  efs=700  recall=0.9996  QPS=     109.5  ndis/q=   8122.2
+[  8737.4 s] SEARCH ACORN-1           T=1  efs=700  recall=0.9989  QPS=      38.6  ndis/q=  10842.7
+[  8865.3 s] SEARCH HNSW post-filter  T=1  efs=700  recall=0.8836  QPS=     234.5  ndis/q=  12028.7
+[  8930.8 s] SEARCH Oracle partition  T=1  efs=700  recall=0.9998  QPS=     458.0  ndis/q=   7382.8
+[  9241.4 s] SEARCH ACORN-gamma       T=1  efs=800  recall=0.9997  QPS=      96.7  ndis/q=   8819.0
+[ 10134.3 s] SEARCH ACORN-1           T=1  efs=800  recall=0.9990  QPS=      33.6  ndis/q=  11639.1
+[ 10271.3 s] SEARCH HNSW post-filter  T=1  efs=800  recall=0.8837  QPS=     218.9  ndis/q=  13286.4
+[ 10342.4 s] SEARCH Oracle partition  T=1  efs=800  recall=0.9998  QPS=     420.8  ndis/q=   8008.8
+[ 10342.4 s] DONE

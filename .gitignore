@@ -1,0 +1,12 @@
+# SIFT1M data is downloaded separately (see README)
+data/
+
+# Course deliverables kept out of the public repository
+report/
+presentation/
+
+# Smoke-test output
+results_smoke/
+
+__pycache__/
+*.pyc

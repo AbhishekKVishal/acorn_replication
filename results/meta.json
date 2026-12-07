@@ -1,0 +1,1 @@
+{"N":1000000,"nq":10000,"d":128,"labels":12,"avg_query_selectivity":0.0833345,"M":32,"efc":40,"gamma":12,"M_beta":64,"k":10,"trials":2,"build_threads":16,"seed":42}
