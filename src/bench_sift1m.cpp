@@ -1,20 +1,3 @@
-// Reproduction of the ACORN (SIGMOD 2024) SIFT1M experiment.
-//
-// Methods compared (as in Fig. 7 / Table 3 / Tables 4-5 of the ACORN paper):
-//   * ACORN-gamma      (M=32, gamma=12, M_beta=64)
-//   * ACORN-1          (M=32, gamma=1,  M_beta=2M=64)
-//   * HNSW post-filter (M=32, efc=40; searches K/s candidates, then filters)
-//   * Pre-filter       (scan predicate -> brute-force distances over passing ids)
-//   * Oracle partition (one HNSW per label value, M=32, efc=40)
-//
-// Workload: every base vector gets a uniform random label in 1..12; every query
-// gets one uniform random label and asks for an exact match (selectivity ~1/12).
-//
-// The ACORN/HNSW graph searches are driven directly (ACORN::hybrid_search,
-// HNSW::search) with one shared 1M-entry bitmap per label value, instead of the
-// nq x N filter map that IndexACORN::search expects (that would be 10 GB here).
-// The per-query work is identical to IndexACORN::search.
-
 #include <faiss/IndexACORN.h>
 #include <faiss/IndexFlat.h>
 #include <faiss/IndexHNSW.h>
@@ -133,7 +116,6 @@ int main(int argc, char** argv) {
         fflush(stdout);
     };
 
-    // ---------------- data ----------------
     size_t d, N, d2, nq;
     std::vector<float> xb = fvecs_read(c.data + "/sift_base.fvecs", &d, &N);
     std::vector<float> xq = fvecs_read(c.data + "/sift_query.fvecs", &d2, &nq);
@@ -141,7 +123,6 @@ int main(int argc, char** argv) {
     if (c.nq_limit && c.nq_limit < nq) { nq = c.nq_limit; xq.resize(nq * d); }
     log("loaded base %zu x %zu, queries %zu", N, d, nq);
 
-    // ---------------- labels / predicates ----------------
     std::vector<int> meta(N), aq(nq);
     {
         std::mt19937 rb(c.seed), rq(c.seed + 1);
@@ -159,7 +140,6 @@ int main(int argc, char** argv) {
     avg_sel /= nq;
     log("labels assigned; avg query selectivity = %.4f", avg_sel);
 
-    // ---------------- exact filtered ground truth ----------------
     std::vector<idx_t> gt(nq * k, -1);
     std::vector<std::vector<float>> part_vecs(L + 1);
     {
@@ -218,7 +198,6 @@ int main(int argc, char** argv) {
     };
     log_build("Flat (raw vectors)", 0.0, N * d * sizeof(float));
 
-    // ---------------- build ----------------
     omp_set_num_threads(c.build_threads);
     faiss::IndexHNSWFlat hnsw(d, c.M);
     hnsw.hnsw.efConstruction = c.efc;
@@ -246,9 +225,6 @@ int main(int argc, char** argv) {
     part_vecs.clear();
     part_vecs.shrink_to_fit();
 
-    // ---------------- search ----------------
-    // A "method" is a function that runs all nq queries inside one OpenMP region
-    // and returns the total number of distance computations.
     using Runner = std::function<size_t(std::vector<idx_t>&)>;
 
     auto acorn_runner = [&](faiss::IndexACORNFlat& idx, int efs) -> Runner {
@@ -291,7 +267,7 @@ int main(int argc, char** argv) {
 #pragma omp for schedule(dynamic, 8)
                 for (size_t q = 0; q < nq; q++) {
                     int l = aq[q];
-                    int kq = (int)std::ceil(k / sel[l]);  // gather K/s candidates (paper's baseline)
+                    int kq = (int)std::ceil(k / sel[l]);
                     D.resize(kq);
                     I.resize(kq);
                     dc->set_query(xq.data() + q * d);
@@ -350,9 +326,8 @@ int main(int argc, char** argv) {
 #pragma omp for schedule(dynamic, 8)
             for (size_t q = 0; q < nq; q++) {
                 int l = aq[q];
-                ids.clear();  // step 1: evaluate the predicate over all rows
+                ids.clear();
                 for (size_t i = 0; i < N; i++) if (meta[i] == l) ids.push_back(i);
-                // step 2: brute-force distances over the passing rows
                 faiss::knn_L2sqr_by_idx(xq.data() + q * d, xb.data(), ids.data(), d, 1, ids.size(), k,
                                         D.data(), res.data() + q * k);
                 ndis += ids.size();
@@ -365,7 +340,7 @@ int main(int argc, char** argv) {
         std::vector<idx_t> res(nq * k, -1);
         std::vector<double> qps;
         size_t ndis = 0;
-        fn(res);  // warm-up (not timed)
+        fn(res);
         for (int t = 0; t < c.trials; t++) {
             std::fill(res.begin(), res.end(), -1);
             double t0 = now_s();

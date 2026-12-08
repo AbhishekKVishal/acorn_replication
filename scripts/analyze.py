@@ -1,10 +1,3 @@
-"""Plot and summarise the ACORN SIFT1M reproduction.
-
-Reads  results/search.csv, results/build.csv, results/meta.json
-Writes figures/*.png and results/summary.md
-
-Usage:  python scripts/analyze.py [results_dir] [figures_dir]
-"""
 import csv
 import json
 import math
@@ -23,15 +16,12 @@ RES = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results"
 FIG = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "figures"
 FIG.mkdir(exist_ok=True)
 
-# ---------------------------------------------------------------- paper numbers
-# ACORN paper (Patel et al., SIGMOD 2024), arXiv 2403.04871: Table 3, 4, 5 (SIFT1M column)
 PAPER_NDIS_08 = {"Oracle partition": 398.0, "ACORN-gamma": 611.0, "ACORN-1": 999.6, "HNSW post-filter": 1837.8}
 PAPER_BUILD_S = {"HNSW": 11.3, "ACORN-gamma": 148.9, "ACORN-1": 8.6}
 PAPER_SIZE_GB = {"Flat (raw vectors)": 0.51, "HNSW": 0.75, "ACORN-gamma": 0.98, "ACORN-1": 0.93}
 
-# ---------------------------------------------------------------- style (dataviz reference palette, light)
 INK, INK2, MUTED, GRID, AXIS, SURF = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
-STYLE = {  # colour follows the method, fixed order; oracle is a grey reference line as in the paper
+STYLE = {
     "ACORN-gamma": dict(color="#2a78d6", marker="o", ls="-", label="ACORN-γ"),
     "ACORN-1": dict(color="#eb6834", marker="s", ls="-", label="ACORN-1"),
     "HNSW post-filter": dict(color="#1baf7a", marker="^", ls="-", label="HNSW post-filter"),
@@ -50,10 +40,8 @@ plt.rcParams.update({
     "legend.frameon": False, "axes.titlecolor": INK, "axes.titlesize": 11, "axes.titleweight": "bold",
 })
 
-
-# ---------------------------------------------------------------- load
 def load_search():
-    rows = defaultdict(list)  # (method, threads) -> [(efs, recall, qps, ndis)]
+    rows = defaultdict(list)
     with open(RES / "search.csv") as f:
         for r in csv.DictReader(f):
             rows[(r["method"], int(r["threads"]))].append(
@@ -62,7 +50,6 @@ def load_search():
         v.sort()
     return rows
 
-
 def load_build():
     out = {}
     with open(RES / "build.csv") as f:
@@ -70,17 +57,11 @@ def load_build():
             out[r["method"]] = (float(r["build_seconds"]), int(r["total_bytes"]) / 1e9, int(r["build_threads"]))
     return out
 
-
 S, B = load_search(), load_build()
 META = json.loads((RES / "meta.json").read_text())
 THREADS = sorted({t for _, t in S})
 
-
-# ---------------------------------------------------------------- interpolation helpers
 def at_recall(pts, target, field):
-    """Interpolate `field` ('ndis' linear, 'qps' log) at the first point the curve reaches `target` recall.
-    Returns (value, flag) where flag is '' (interpolated), '<=' (already above target at smallest efs),
-    or None if the curve never reaches the target."""
     idx = {"qps": 2, "ndis": 3}[field]
     for i, p in enumerate(pts):
         if p[1] >= target:
@@ -93,15 +74,12 @@ def at_recall(pts, target, field):
             return a[idx] + t * (b[idx] - a[idx]), ""
     return None, None
 
-
 def fmt(v, flag="", nd=0):
     if v is None:
         return "not reached"
     s = f"{v:,.{nd}f}"
     return f"{flag} {s}".strip() if flag else s
 
-
-# ---------------------------------------------------------------- Figure: recall vs QPS (Fig. 7a)
 def recall_qps_panel(ax, T, title):
     for m in SERIES_ORDER:
         pts = S.get((m, T))
@@ -124,7 +102,6 @@ def recall_qps_panel(ax, T, title):
     ax.set_ylabel("Recall@10")
     ax.set_title(title, loc="left")
 
-
 def fig_recall_qps():
     n = len(THREADS)
     fig, axes = plt.subplots(1, n, figsize=(6.0 * n, 4.4), squeeze=False)
@@ -137,7 +114,6 @@ def fig_recall_qps():
     fig.tight_layout(rect=(0, 0.07, 1, 0.97))
     fig.savefig(FIG / "fig7a_recall_vs_qps_sift1m.png", dpi=180)
     plt.close(fig)
-
 
 def fig_side_by_side():
     paper_png = FIG / "paper_fig7a_sift1m.png"
@@ -157,8 +133,6 @@ def fig_side_by_side():
     fig.savefig(FIG / "fig7a_side_by_side_paper_vs_ours.png", dpi=180)
     plt.close(fig)
 
-
-# ---------------------------------------------------------------- Figure: distance computations (Table 3)
 def grouped_bars(ax, cats, ours, paper, fmt_v, ylabel, title):
     x = range(len(cats))
     w = 0.38
@@ -177,7 +151,6 @@ def grouped_bars(ax, cats, ours, paper, fmt_v, ylabel, title):
     ax.grid(axis="x", visible=False)
     ax.legend(loc="upper left", fontsize=8.5)
 
-
 def ndis_at_08():
     T = min(THREADS)
     out = {}
@@ -185,7 +158,6 @@ def ndis_at_08():
         v, flag = at_recall(S.get((m, T), []), 0.8, "ndis")
         out[m] = (v, flag)
     return out
-
 
 def fig_ndis():
     nd = ndis_at_08()
@@ -204,8 +176,6 @@ def fig_ndis():
     fig.savefig(FIG / "table3_distance_computations_at_recall_0.8.png", dpi=180)
     plt.close(fig)
 
-
-# ---------------------------------------------------------------- Figure: build cost (Tables 4-5)
 def fig_build():
     cats_t = ["HNSW", "ACORN-gamma", "ACORN-1", "Oracle partition"]
     cats_s = ["Flat (raw vectors)", "HNSW", "ACORN-gamma", "ACORN-1", "Oracle partition"]
@@ -222,8 +192,6 @@ def fig_build():
     fig.savefig(FIG / "table4_5_build_time_and_size.png", dpi=180)
     plt.close(fig)
 
-
-# ---------------------------------------------------------------- summary markdown
 def summary():
     L = []
     L.append("# ACORN SIFT1M reproduction — results\n")
@@ -271,7 +239,6 @@ def summary():
             cells = []
             for r in (0.8, 0.9, 0.95):
                 v, fl = at_recall(pts, r, "qps")
-                # only exact (interpolated) values feed the ratios below; bounds would mislead
                 q[(m, r)] = v if (fl == "" or m == "Pre-filter") else None
                 cells.append(fmt(v, "" if m == "Pre-filter" else (fl or "")))
             L.append(f"| {NICE[m]} | " + " | ".join(cells) + f" | {max(p[1] for p in pts):.4f} |")
@@ -296,7 +263,6 @@ def summary():
     L.append("Paper claims to check: ACORN-1 is 1.5–5× slower than ACORN-γ; ACORN-γ needs +53.5% distance "
              "computations vs the oracle (post-filter +362%); ACORN-γ is far faster than pre-/post-filtering at high recall.\n")
     (RES / "summary.md").write_text("\n".join(L), encoding="utf-8")
-
 
 if __name__ == "__main__":
     fig_recall_qps()
